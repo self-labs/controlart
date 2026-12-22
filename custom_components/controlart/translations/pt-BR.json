@@ -155,7 +155,8 @@
         "state_attributes": {
           "event_type": {
             "state": {
-              "press": "Toque"
+              "press": "Toque",
+              "long_press": "Toque longo"
             }
           }
         }

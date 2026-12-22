@@ -30,7 +30,10 @@ CONF_SAIDAS = "outputs"         # saidas ou canais; ausente: N_SAIDAS
 CONF_MAC_COMPLETO = "full_mac"  # MAC inteiro visto pela descoberta; ausente: PREFIXO_MAC + mac
 CONF_BUSCA_AUTOMATICA = "background_search"  # busca ao iniciar e a cada hora; ausente: desligada
 
+TOQUE = "press"
+TOQUE_LONGO = "long_press"
+
 SIGNAL_ESTADO = "controlart_estado_{}"      # por mac
-SIGNAL_TECLA = "controlart_tecla_{}_{}"     # por mac, entrada
+SIGNAL_TECLA = "controlart_tecla_{}_{}"     # por mac, entrada; leva TOQUE ou TOQUE_LONGO
 SIGNAL_CONEXAO = "controlart_conexao_{}"    # por mac
 SIGNAL_IDENTIDADE = "controlart_identidade_{}"  # por mac: firmware informado pelo modulo

@@ -33,7 +33,7 @@ O **número de série** da etiqueta (`CPET-R…` nos relés, `CPET-D…` no dimm
 <- setbmcb0md,AA-BB-CC,0,0,0,255      (5 linhas, configuração de motores)
 ```
 
-Cada entrada e cada saída é `0` ou `1`. Exemplo de um módulo com as saídas 1 e 3 acesas e a entrada 2 fechada:
+Cada saída é `0` ou `1`. Cada entrada também, menos a de uma tecla segurada, que chega como `2` (o **toque longo**, abaixo). Exemplo de um módulo com as saídas 1 e 3 acesas e a entrada 2 fechada:
 
 ```
 setcmd,AA-BB-CC,0,1,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0
@@ -51,6 +51,8 @@ Cada mudança gera um **par** de quadros `setcmd`:
 O quadro de limpeza não reflete as entradas de verdade e precisa ser descartado. Se não for, um interruptor ligado parece desligar sozinho um instante depois.
 
 **Tecla de keypad não segue essa regra.** Num módulo real, dois toques na mesma tecla, com 4 s entre eles, chegaram como dois quadros com a tecla em `1` e nenhum quadro de limpeza no meio. O quadro mostra as entradas como estão no instante do envio, com a tecla ainda apertada, e o módulo não avisa quando ela é solta. Quem espera a borda de subida perde o segundo toque. A integração pede o estado (`mdcmd_getmd`) a cada segundo depois de um toque, até 5 vezes, até a tecla aparecer solta.
+
+**Toque longo.** Uma tecla segurada chega com `2` na entrada. Isso vem de um fluxo de Node-RED que há mais de um ano aciona cenas só com esse valor numa casa. A sequência de quadros ainda **não** foi capturada num módulo real: não se sabe se um quadro com `1` vem antes. A integração aceita os dois casos; se o `1` vier antes, o toque longo gera `press` e depois `long_press`.
 
 ## Ligar e desligar uma saída
 

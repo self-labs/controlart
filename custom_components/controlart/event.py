@@ -1,8 +1,9 @@
 """Teclas de keypad como entidades de evento.
 
 Tecla de keypad e pulsador: cada toque produz um pulso curto na entrada.
-Publicamos so a borda de subida, como evento "press" - que e o gatilho
-natural para cenas e automacoes no Home Assistant.
+Publicamos so a borda de subida, como evento "press", ou "long_press" se a
+tecla foi segurada - que e o gatilho natural para cenas e automacoes no
+Home Assistant.
 
 Quais entradas sao teclas e escolha do usuario, nas opcoes da integracao;
 as demais viram sensores binarios (ver binary_sensor.py).
@@ -16,11 +17,9 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .const import SIGNAL_CONEXAO, SIGNAL_TECLA
+from .const import SIGNAL_CONEXAO, SIGNAL_TECLA, TOQUE, TOQUE_LONGO
 from .entidade import EntidadeControlArt
 from .protocolo import ControlArtHub, ModuloConexao
-
-TOQUE = "press"
 
 
 async def async_setup_entry(
@@ -39,7 +38,7 @@ class Tecla(EntidadeControlArt, EventEntity):
 
     _attr_translation_key = "tecla"
     _attr_device_class = EventDeviceClass.BUTTON
-    _attr_event_types = [TOQUE]
+    _attr_event_types = [TOQUE, TOQUE_LONGO]
 
     def __init__(self, modulo: ModuloConexao, entrada: int) -> None:
         super().__init__(modulo)
@@ -64,6 +63,6 @@ class Tecla(EntidadeControlArt, EventEntity):
         )
 
     @callback
-    def _toque(self) -> None:
-        self._trigger_event(TOQUE)
+    def _toque(self, tipo: str) -> None:
+        self._trigger_event(tipo)
         self.async_write_ha_state()

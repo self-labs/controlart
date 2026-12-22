@@ -75,6 +75,8 @@ from .const import (
     TIMEOUT_RESPOSTA,
     TIMEOUT_SONDA,
     TIPO_RELE,
+    TOQUE,
+    TOQUE_LONGO,
 )
 
 NIVEL_MAX = 255
@@ -541,9 +543,14 @@ class ModuloConexao:
             if entradas[i] == anteriores[i]:
                 continue
             if i + 1 in self.teclas:
-                if entradas[i] == 1:         # pulsador: so a borda de subida
-                    async_dispatcher_send(self.hass, SIGNAL_TECLA.format(self.mac, i + 1))
-                    self._vigia_teclas()
+                if entradas[i] == 2:         # tecla segurada
+                    toque = TOQUE_LONGO
+                elif entradas[i] == 1 and anteriores[i] == 0:   # so a borda de subida
+                    toque = TOQUE
+                else:
+                    continue                 # solta: 2 para 1 nao e outro toque
+                async_dispatcher_send(self.hass, SIGNAL_TECLA.format(self.mac, i + 1), toque)
+                self._vigia_teclas()
             else:
                 mudou_retentivo = True
         if mudou_retentivo:
