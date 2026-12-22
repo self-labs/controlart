@@ -9,6 +9,10 @@ As versões `1.0.0` e `1.0.1` são do projeto original de Tompson Pecini, de ond
 
 ## [Unreleased]
 
+### 🐛 Fixed
+
+- **O README ensinava um gatilho que disparava sozinho quando o módulo voltava**: faltava `not_from: [unavailable]`. A entidade da tecla reaparece com o horário do último toque, e a automação lia isso como um toque novo.
+
 ## [2026.12.1] - 2026-12-21
 
 ### ✨ Added
