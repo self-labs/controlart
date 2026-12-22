@@ -9,6 +9,12 @@ As versões `1.0.0` e `1.0.1` são do projeto original de Tompson Pecini, de ond
 
 ## [Unreleased]
 
+## [2026.12.1] - 2026-12-21
+
+### ✨ Added
+
+- **Toque longo na tecla de keypad**: a entidade `event` da tecla publica `long_press` quando o módulo avisa que ela foi segurada, além do `press` de sempre. A mesma tecla pode ter uma automação para cada toque, com a condição `trigger.to_state.attributes.event_type == 'long_press'`. Automações que já existem e reagem a qualquer mudança da entidade passam a disparar também no toque longo: ponha a condição `event_type == 'press'` nas que devem ficar só com o toque curto. O valor que o módulo envia vem de uma casa em uso, mas o evento ainda não foi conferido com uma tecla de verdade.
+
 ### 🔧 Changed
 
 - **O README instala pelo Marketplace**, que substituiu o HACS no Home Assistant 2026.11: o botão
@@ -144,7 +150,8 @@ Primeira versão como projeto próprio da Self-Labs, inspirado no
 | 🐛 Fixed      | correção de defeito                       |
 | 🔐 Security   | vulnerabilidade tratada e endurecimento   |
 
-[Unreleased]: https://github.com/self-labs/controlart/compare/v2026.11.1...HEAD
+[Unreleased]: https://github.com/self-labs/controlart/compare/v2026.12.1...HEAD
+[2026.12.1]: https://github.com/self-labs/controlart/compare/v2026.11.1...v2026.12.1
 [2026.11.1]: https://github.com/self-labs/controlart/compare/v2026.10.8...v2026.11.1
 [2026.10.8]: https://github.com/self-labs/controlart/compare/v2026.10.7...v2026.10.8
 [2026.10.7]: https://github.com/self-labs/controlart/compare/v2026.10.6...v2026.10.7
